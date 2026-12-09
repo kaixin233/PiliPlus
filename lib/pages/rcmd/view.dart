@@ -29,6 +29,7 @@ class _RcmdPageState extends State<RcmdPage>
   Widget build(BuildContext context) {
     super.build(context);
     final colorScheme = ColorScheme.of(context);
+    controller.screenCapacity = _calcScreenCapacity(context);
     return Container(
       clipBehavior: .hardEdge,
       margin: const .symmetric(horizontal: Style.safeSpace),
@@ -49,6 +50,19 @@ class _RcmdPageState extends State<RcmdPage>
         ),
       ),
     );
+  }
+
+  /// 估算一屏可容纳的卡片数，用于刷新后自动铺满
+  int _calcScreenCapacity(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final scale = MediaQuery.textScalerOf(context).scale(90);
+    final cardWidth = Pref.recommendCardWidth;
+    final columns = ((size.width - Style.safeSpace * 2) /
+            (cardWidth + Style.cardSpace))
+        .ceil();
+    final rowHeight = cardWidth / Style.aspectRatio + scale + Style.cardSpace;
+    final rows = (size.height / rowHeight).ceil();
+    return (columns * rows).clamp(4, 60);
   }
 
   late final gridDelegate = SliverGridDelegateWithExtentAndRatio(

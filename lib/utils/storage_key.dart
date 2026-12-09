@@ -55,6 +55,8 @@ abstract final class SettingBoxKey {
       exemptFilterForFollowed = 'exemptFilterForFollowed',
       banWordForRecommend = 'banWordForRecommend',
       applyFilterToRelatedVideos = 'applyFilterToRelatedVideos',
+      rcmdRepeatMaxCount = 'rcmdRepeatMaxCount',
+      enableRefreshFill = 'enableRefreshFill',
       autoUpdate = 'autoUpdate',
       maxCacheSize = 'maxCacheSize',
       defaultShowComment = 'defaultShowComment',
@@ -250,7 +252,8 @@ abstract final class LocalCacheKey {
       blackMids = 'blackMids',
       danmakuFilterRules = 'danmakuFilterRules',
       mixinKey = 'mixinKey',
-      timeStamp = 'timeStamp';
+      timeStamp = 'timeStamp',
+      rcmdBvidSeenCount = 'rcmdBvidSeenCount';
 }
 
 abstract final class VideoBoxKey {

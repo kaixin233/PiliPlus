@@ -1,7 +1,14 @@
 import 'package:PiliPlus/models/model_video.dart';
+import 'package:PiliPlus/utils/rcmd_repeat_filter.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 
 abstract final class RecommendFilter {
+  /// 首页推荐「重复内容」过滤器（累计次数持久化）
+  static final RcmdRepeatFilter repeat = RcmdRepeatFilter(
+    counts: Pref.rcmdBvidSeenCount,
+    maxCount: Pref.rcmdRepeatMaxCount,
+  );
+
   static int minDurationForRcmd = Pref.minDurationForRcmd;
   static int minPlayForRcmd = Pref.minPlayForRcmd;
   static int minLikeRatioForRecommend = Pref.minLikeRatioForRecommend;

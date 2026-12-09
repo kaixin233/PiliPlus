@@ -72,10 +72,12 @@ abstract final class VideoHttp {
         //过滤掉live与ad，以及拉黑用户
         if (_filterWebRcmd(i)) continue;
         final videoItem = RcmdVideoItemModel.fromJson(i);
-        if (!RecommendFilter.filterWithExempt(videoItem)) {
+        if (!RecommendFilter.filterWithExempt(videoItem) &&
+            !RecommendFilter.repeat.shouldFilter(videoItem.bvid)) {
           list.add(videoItem);
         }
       }
+      RecommendFilter.repeat.persist();
       return Success(list);
     } else {
       return Error(res.data['message']);
@@ -168,10 +170,12 @@ abstract final class VideoHttp {
         // 屏蔽推广和拉黑用户
         if (_filterAppRcmd(i)) continue;
         final videoItem = RcmdVideoItemAppModel.fromJson(i);
-        if (!RecommendFilter.filterWithExempt(videoItem)) {
+        if (!RecommendFilter.filterWithExempt(videoItem) &&
+            !RecommendFilter.repeat.shouldFilter(videoItem.bvid)) {
           list.add(videoItem);
         }
       }
+      RecommendFilter.repeat.persist();
       return Success(list);
     } else {
       return Error(res.data['message']);

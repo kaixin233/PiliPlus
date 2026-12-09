@@ -33,6 +33,10 @@ android {
         targetSdk = 37
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // 仅构建 arm64-v8a 架构
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     packagingOptions.jniLibs.useLegacyPackaging = true

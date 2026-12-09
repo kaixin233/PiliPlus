@@ -882,6 +882,26 @@ abstract final class Pref {
   static bool get enableSaveLastData =>
       _setting.get(SettingBoxKey.enableSaveLastData, defaultValue: true);
 
+  static int get rcmdRepeatMaxCount =>
+      _setting.get(SettingBoxKey.rcmdRepeatMaxCount, defaultValue: 0);
+
+  static bool get enableRefreshFill =>
+      _setting.get(SettingBoxKey.enableRefreshFill, defaultValue: true);
+
+  static Map<String, int> get rcmdBvidSeenCount {
+    final raw = _localCache.get(LocalCacheKey.rcmdBvidSeenCount);
+    if (raw is! Map) return <String, int>{};
+    return raw.map(
+      (key, value) => MapEntry(
+        key.toString(),
+        value is int ? value : int.tryParse(value.toString()) ?? 0,
+      ),
+    );
+  }
+
+  static set rcmdBvidSeenCount(Map<String, int> value) =>
+      _localCache.put(LocalCacheKey.rcmdBvidSeenCount, value);
+
   static double get defaultToastOp =>
       _setting.get(SettingBoxKey.defaultToastOp, defaultValue: 1.0);
 

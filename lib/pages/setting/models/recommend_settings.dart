@@ -2,12 +2,15 @@ import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/http/video.dart';
 import 'package:PiliPlus/pages/rcmd/controller.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
+import 'package:PiliPlus/pages/setting/widgets/select_dialog.dart';
 import 'package:PiliPlus/utils/login_utils.dart';
 import 'package:PiliPlus/utils/recommend_filter.dart';
+import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -56,6 +59,36 @@ List<SettingsModel> get recommendSettings => [
       } catch (e) {
         if (kDebugMode) debugPrint('$e');
       }
+    },
+  ),
+  SwitchModel(
+    title: '刷新后自动铺满屏幕',
+    subtitle: '手动刷新过滤后自动加载至铺满屏幕，上次内容暂存至下一页',
+    leading: const Icon(Icons.dashboard_outlined),
+    setKey: SettingBoxKey.enableRefreshFill,
+    defaultVal: true,
+    onChanged: (value) {
+      try {
+        final controller = Get.find<RcmdController>()
+          ..enableRefreshFill = value;
+        if (value) {
+          controller.onRefresh();
+        }
+      } catch (e) {
+        if (kDebugMode) debugPrint('$e');
+      }
+    },
+  ),
+  _repeatCountModel(),
+  NormalModel(
+    title: '清除重复内容记录',
+    leading: const Icon(Icons.cleaning_services_outlined),
+    getSubtitle: () =>
+        '已记录 ${RecommendFilter.repeat.trackedCount} 个视频\n重置每个视频已展示次数的累计记录',
+    onTap: (context, setState) {
+      RecommendFilter.repeat.reset();
+      SmartDialog.showToast('已清除重复内容记录');
+      setState();
     },
   ),
   getVideoFilterSelectModel(
@@ -116,6 +149,44 @@ List<SettingsModel> get recommendSettings => [
     onChanged: (value) => RecommendFilter.applyFilterToRelatedVideos = value,
   ),
 ];
+
+SettingsModel _repeatCountModel() {
+  const key = SettingBoxKey.rcmdRepeatMaxCount;
+  int value = GStorage.setting.get(key, defaultValue: 0);
+  return NormalModel(
+    title: '重复内容过滤次数',
+    leading: const Icon(Icons.repeat_outlined),
+    getSubtitle: () => value == 0
+        ? '关闭（推荐流中重复内容不受限制）\n点击设置次数'
+        : '同一视频在推荐流中最多展示 $value 次\n超出后不再显示在首页',
+    onTap: (context, setState) async {
+      final result = await showDialog<int>(
+        context: context,
+        builder: (_) => SelectDialog<int>(
+          title: '重复内容过滤次数',
+          value: value,
+          values: const [
+            (0, '关闭'),
+            (2, '2 次'),
+            (3, '3 次'),
+            (5, '5 次'),
+            (10, '10 次'),
+            (20, '20 次'),
+          ],
+        ),
+      );
+      if (result != null) {
+        value = result;
+        GStorage.setting.put(key, value);
+        RecommendFilter.repeat
+          ..setMaxCount(value)
+          ..persist();
+        setState();
+        SmartDialog.showToast(value == 0 ? '已关闭' : '已设置为 $value 次');
+      }
+    },
+  );
+}
 
 void _showBuvidDialog(BuildContext context, VoidCallback setState) {
   String buvid = LoginUtils.buvid;
