@@ -1,255 +1,154 @@
 <div align="center">
-    <img width="200" height="200" src="assets/images/logo/logo.png">
+  <img width="180" height="180" src="assets/images/logo/logo.png" alt="PiliPlus logo">
+  <h1>PiliPlus · kaixin233 定制版</h1>
+  <p>基于 Flutter 的哔哩哔哩第三方客户端。本分支在保留上游主体功能的基础上，重点增强了首页推荐流的重复过滤与刷新体验，并只交付 Android arm64-v8a 架构安装包。</p>
 </div>
 
-
-
-<div align="center">
-    <h1>PiliPlus</h1>
-<div align="center">
-
-中文 | [English](README.en.md)
-
-![GitHub repo size](https://img.shields.io/github/repo-size/bggRGjQaUbCoE/PiliPlus) 
-![GitHub Repo stars](https://img.shields.io/github/stars/bggRGjQaUbCoE/PiliPlus) 
-![GitHub all releases](https://img.shields.io/github/downloads/bggRGjQaUbCoE/PiliPlus/total) 
-</div>
-    <p>使用Flutter开发的BiliBili第三方客户端</p>
-    
-<img src="assets/screenshots/510shots_so.png" width="32%" alt="home" />
-<img src="assets/screenshots/174shots_so.png" width="32%" alt="home" />
-<img src="assets/screenshots/850shots_so.png" width="32%" alt="home" />
-<br/>
-<img src="assets/screenshots/main_screen.png" width="96%" alt="home" />
-<br/>
-</div>
-
-
 <br/>
 
-## 适配平台
+## 版本信息
 
-- [x] Android
-- [x] iOS
-- [x] Pad
-- [x] Windows
-- [x] Linux
+| 项目 | 说明 |
+| --- | --- |
+| 应用版本 | `2.1.6+1` |
+| Flutter 版本 | `3.47.7` |
+| 目标平台 | Android |
+| ABI | **仅 arm64-v8a** |
+| 源码分支 | `main` |
+| 仓库 | `kaixin233/PiliPlus` |
 
-[![Packaging status](https://repology.org/badge/vertical-allrepos/piliplus.svg)](https://repology.org/project/piliplus/versions)
+---
 
-## refactor
+## 本版本相对上游的新增功能与改动
 
-- [ ] gRPC [wip]
-- [x] 用户界面
-- [x] 其他
+### 1. 推荐流重复内容累计过滤
 
-## feat
+新增基于 `bvid` 的重复内容过滤器，解决首页推荐反复出现同一视频的问题。
 
-- [x] 编辑动态
-- [x] DLNA 投屏
-- [x] 离线缓存/播放
-- [x] 移动端支持点击弹幕悬停，点赞、复制、举报 by [@My-Responsitories](https://github.com/My-Responsitories)
-- [x] 播放音频
-- [x] 跳过番剧片头/片尾
-- [x] 安卓端 `loudnorm` 适配 by [@My-Responsitories](https://github.com/My-Responsitories)
-- [x] Win/Mac 支持极验、短信登录 by [@My-Responsitories](https://github.com/My-Responsitories)
-- [x] 视频截取动图 by [@My-Responsitories](https://github.com/My-Responsitories)
-- [x] AI 原声翻译
-- [x] SuperChat
-- [x] 播放课堂视频
-- [x] 发起投票
-- [x] 发布动态/评论支持`富文本编辑`/`表情显示`/`@用户`
-- [x] 修改消息设置
-- [x] 修改聊天设置
-- [x] 展示折叠消息
-- [x] 查看用户图文
-- [x] 动态话题
-- [x] 直播分区
-- [x] 分享`视频`/`番剧`/`动态`/`专栏`/`直播`至消息
-- [x] 创建/修改/删除关注分组
-- [x] 移除粉丝
-- [x] 直播弹幕发送表情
-- [x] 收藏夹排序
-- [x] 稍后再看 ~~`未看`~~ / `未看完` / ~~`已看完`~~ 分类
-- [x] WebDAV 备份/恢复设置
-- [x] 保存评论/动态
-- [x] 高级弹幕 by [@My-Responsitories](https://github.com/My-Responsitories)
-- [x] 取消/置顶评论
-- [x] 记笔记
-- [x] 多账号支持 by [@My-Responsitories](https://github.com/My-Responsitories)
-- [x] 屏蔽带货动态/评论
-- [x] 互动视频
-- [x] 发评/动态反诈
-- [x] 高能进度条
-- [x] 滑动跳转预览视频缩略图
-- [x] Live Photo
-- [x] 复制/移动/排序收藏夹/稍后再看视频
-- [x] 超分辨率
-- [x] 合并弹幕
-- [x] 会员彩色弹幕
-- [x] 播放全部/继续播放/倒序播放
-- [x] Cookie登录
-- [x] 显示视频分段信息
-- [x] 调节字幕大小
-- [x] 调节全屏弹幕大小
-- [x] 收藏夹/稍后再看多选删除
-- [x] 搜索用户动态
-- [x] 直播弹幕
-- [x] 修改头像/用户名/签名/性别/生日
-- [x] 创建/编辑/删除收藏夹
-- [x] 评论楼中楼查看对话
-- [x] 评论楼中楼定位点击查看的评论
-- [x] 评论楼中楼按热度/时间排序
-- [x] 评论点踩
-- [x] 私信发图
-- [x] 投币动画
-- [x] 取消/追番，更新追番状态
-- [x] 取消/订阅合集
-- [x] SponsorBlock
-- [x] 显示视频完整合集
-- [x] 三连动画
-- [x] 番剧三连
-- [x] 带图评论
-- [x] 视频TAG
-- [x] 筛选搜索
-- [x] 转发动态
-- [x] 合集图片
-- [x] 删除/置顶/撤回私信
-- [x] 举报用户/评论/视频/动态
-- [x] 删除/发布/置顶文本/图片动态
-- [x] 其他
+- 同一个视频按 `bvid` 统计展示次数。
+- 计数写入本地持久化存储，跨下拉刷新、跨应用重启有效。
+- 当展示次数达到设定阈值后，该视频不再出现在首页推荐流。
+- 同时覆盖 Web 推荐与 App 推荐两条推荐数据源。
+- 阈值设为 `0` 时关闭过滤，行为与上游一致。
 
-## opt
+### 2. 手动刷新后自动铺满屏幕
 
-- [x] 专栏界面
-- [x] 私信界面
-- [x] 收藏面板
-- [x] PIP
-- [x] 视频封面
-- [x] 回复界面
-- [x] 系统通知
-- [x] 评论显示
-- [x] 亮度调节
-- [x] 视频播放
-- [x] 视频staff
-- [x] 防止bottomsheet遮挡全屏视频
-- [x] 其他
+重写推荐流手动刷新后的列表组织方式：
 
-## fix
+- 刷新后只展示过滤后的新内容。
+- 若新内容不足一屏，自动继续请求数据，直到达到估算的一屏容量。
+- 自动补齐有次数上限，避免异常情况下无限请求。
+- 刷新失败时撤销暂存，防止旧内容错位或重复展示。
 
-- [x] 番剧分集点赞/投币/收藏
-- [x] bugs
+### 3. 上次刷新内容暂存到下一页
 
-<br/>
+开启自动铺满后，原刷新内容不再紧接在新内容后面：
 
-## 功能
+- 当前列表内容会被暂存。
+- 用户上拉加载更多时，优先消费暂存内容。
+- 暂存内容消费完后，再继续走网络分页加载。
+- 这样可以实现「先看新内容，旧内容排到下一页」的体验。
 
-- [x] 推荐视频列表(app端)
-- [x] 最热视频列表
-- [x] 热门直播
-- [x] 番剧列表
-- [x] 屏蔽黑名单内用户视频
-- [x] 无痕模式（播放视为未登录）
-- [x] 游客模式（推荐视为未登录）
+### 4. 新增推荐设置入口
 
-- [x] 用户相关
-  - [x] 粉丝、关注用户、拉黑用户查看
-  - [x] 用户主页查看
-  - [x] 关注/取关用户
-  - [x] 离线缓存
-  - [x] 稍后再看
-  - [x] 观看记录
-  - [x] 我的收藏
-  - [x] 站内私信
-  
-- [x] 动态相关
-  - [x] 全部、投稿、番剧分类查看
-  - [x] 动态评论查看
-  - [x] 动态评论回复功能
+设置路径：**设置 → 推荐设置**
 
-- [x] 视频播放相关
-  - [x] 双击快进/快退
-  - [x] 双击播放/暂停
-  - [x] 垂直方向调节亮度/音量
-  - [x] 垂直方向上滑全屏、下滑退出全屏
-  - [x] 水平方向手势快进/快退
-  - [x] 全屏方向设置
-  - [x] 倍速选择/长按2倍速
-  - [x] 硬件加速（视机型而定）
-  - [x] 画质选择（高清画质未解锁）
-  - [x] 音质选择（视视频而定）
-  - [x] 解码格式选择（视视频而定）
-  - [x] 弹幕
-  - [x] 字幕
-  - [x] 记忆播放
-  - [x] 视频比例：高度/宽度适应、填充、包含等
-     
-- [x] 搜索相关
-  - [x] 热搜
-  - [x] 搜索历史
-  - [x] 默认搜索词
-  - [x] 投稿、番剧、直播间、用户搜索
-  - [x] 视频搜索排序、按时长筛选
-    
-- [x] 视频详情页相关
-  - [x] 视频选集(分p)切换
-  - [x] 点赞、投币、收藏/取消收藏
-  - [x] 相关视频查看
-  - [x] 评论用户身份标识
-  - [x] 评论(排序)查看、二楼评论查看
-  - [x] 主楼、二楼评论回复功能
-  - [x] 评论点赞
-  - [x] 评论笔记图片查看、保存
+| 设置项 | 说明 |
+| --- | --- |
+| 刷新后自动铺满屏幕 | 默认开启。刷新后自动加载至铺满屏幕，并把上次内容暂存到下一页。 |
+| 重复内容过滤次数 | 可选关闭、2 次、3 次、5 次、10 次、20 次。默认关闭。 |
+| 清除重复内容记录 | 清空所有 `bvid` 的累计展示次数。 |
 
-- [x] 设置相关
-  - [x] 画质、音质、解码方式预设      
-  - [x] 图片质量设定
-  - [x] 主题模式：亮色/暗色/跟随系统
-  - [x] 震动反馈(可选)
-  - [x] 高帧率
-  - [x] 自动全屏
-  - [x] 横屏适配
-- [ ] 等等
+推荐设置分类副标题也已同步更新，标明包含推荐来源、刷新铺满与暂存、重复过滤和过滤器。
 
-<br/>
+### 5. Android 构建收缩为 arm64-v8a
+
+- 在 `android/app/build.gradle.kts` 中限定 `abiFilters` 仅保留 `arm64-v8a`。
+- 在 `android/gradle.properties` 中增加 `disable-abi-filtering=true`，防止 Flutter Gradle Plugin 覆盖项目自定义 ABI 配置。
+- 发布 APK 内 `lib/` 目录仅包含 `arm64-v8a`，不再打入 `armeabi-v7a` 与 `x86_64` native 库。
+- 安装包体积由多架构的约 36.6 MB 降至 arm64 单架构约 23.25 MB。
+
+### 6. 新增单元测试
+
+新增 `test/utils/rcmd_repeat_filter_test.dart`，覆盖：
+
+- 关闭过滤时不限制重复内容。
+- 达到阈值后不再展示。
+- 不同 `bvid` 独立计数。
+- 空 `bvid` 不参与过滤。
+- 过滤后保持原顺序。
+- 计数持久化并在新实例中恢复。
+- 清除记录后计数归零。
+- 运行时调整阈值。
+
+隔离测试结果：**8/8 通过**。
+
+---
 
 ## 下载
 
-可以从 [Releases](https://github.com/bggRGjQaUbCoE/PiliPlus/releases) 下载，或克隆仓库拉取代码后在本地编译。
+请在仓库 [Releases](https://github.com/kaixin233/PiliPlus/releases) 页面下载当前版本的安装包：
 
-<br/>
+- `app-arm64-v8a-release.apk`：仅适用于 `arm64-v8a` 架构的 Android 设备。
 
-## 声明
+当前发布包校验信息：
 
-此项目（PiliPlus）是个人为了兴趣而开发，仅用于学习和测试，请于下载后24小时内删除。
-所用API皆从官方网站收集，不提供任何破解内容。
-在此致敬原作者：[guozhigq/pilipala](https://github.com/guozhigq/pilipala)
-在此致敬上游作者：[orz12/PiliPalaX](https://github.com/orz12/PiliPalaX)
-本仓库做了更激进的修改，感谢原作者的开源精神。
+| 项目 | 值 |
+| --- | --- |
+| 文件大小 | 23.25 MB |
+| SHA-256 | `0bf77ee8768bd7c492ec759620a6e10305f8eba4252546cde9f64f043a8ccf97` |
 
-感谢使用
+---
 
+## 本地构建
 
-<br/>
+项目依赖 Flutter `3.47.7`，并依赖仓库内置的自定义 Flutter 补丁。构建前请确保已按项目脚本应用补丁。
 
-## 致谢
+推荐构建命令：
 
-- [bilibili-API-collect](https://github.com/SocialSisterYi/bilibili-API-collect)
-- [flutter_meedu_videoplayer](https://github.com/zezo357/flutter_meedu_videoplayer)
-- [media-kit](https://github.com/media-kit/media-kit)
-- [dio](https://pub.dev/packages/dio)
-- 等等
+```bash
+flutter build apk --release \
+  --target-platform android-arm64 \
+  --android-skip-build-dependency-validation
+```
 
-<br/>
-<br/>
-<br/>
+在 Windows 主机上，如果因符号链接权限导致构建中断，可在构建环境中临时关闭桌面平台：
 
-## Star History
+```bash
+export FLUTTER_WINDOWS=false
+export FLUTTER_LINUX=false
+```
 
-<a href="https://star-history.dera.page/#bggRGjQaUbCoE/PiliPlus&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=bggRGjQaUbCoE/PiliPlus&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=bggRGjQaUbCoE/PiliPlus&type=Date" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=bggRGjQaUbCoE/PiliPlus&type=Date" />
- </picture>
-</a>
+---
+
+## 主要改动文件
+
+| 文件 | 改动说明 |
+| --- | --- |
+| `lib/utils/rcmd_repeat_filter.dart` | 新增重复内容过滤器核心实现。 |
+| `lib/utils/storage_key.dart` / `lib/utils/storage_pref.dart` | 新增设置键与持久化读写。 |
+| `lib/utils/recommend_filter.dart` / `lib/http/video.dart` | 在推荐数据源中接入重复过滤并持久化计数。 |
+| `lib/pages/rcmd/controller.dart` / `lib/pages/rcmd/view.dart` | 实现自动铺满、暂存下一页与一屏容量估算。 |
+| `lib/pages/setting/models/recommend_settings.dart` | 新增三个推荐设置入口。 |
+| `lib/pages/setting/view.dart` | 更新推荐设置分类说明。 |
+| `android/app/build.gradle.kts` | 限定仅构建 `arm64-v8a`。 |
+| `android/gradle.properties` | 保留项目自定义 ABI 过滤配置。 |
+| `test/utils/rcmd_repeat_filter_test.dart` | 新增过滤器单元测试。 |
+
+---
+
+## 已知构建提示
+
+以下为构建过程中的非阻塞提示，不影响 APK 产出：
+
+- 部分插件 `compileSdk` 被项目统一提升到 36。
+- `flutter_volume_controller` 仍使用 Kotlin Gradle Plugin，未来 Flutter 版本可能需要迁移。
+- 部分 Java 代码使用了弃用或未检查 API。
+
+---
+
+## 项目说明
+
+本项目为个人定制分支，仅用于学习与研究。上游项目与相关开源依赖版权归各自作者所有。
+
+感谢原作者与上游社区提供的开源基础。
