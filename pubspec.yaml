@@ -17,9 +17,10 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 # update when release
-# Build number is intentionally high (date-based) so this fork can be installed
-# over any upstream/older PiliPlus build without INSTALL_FAILED_VERSION_DOWNGRADE.
-version: 2.1.6+20261210
+# versionName is kept above upstream 2.2.1 and the build number is intentionally
+# large (date-based) so this fork can be installed over any upstream/older
+# PiliPlus build without INSTALL_FAILED_VERSION_DOWNGRADE.
+version: 2.2.2+20261210
 
 environment:
   sdk: ">=3.13.0"
